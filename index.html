@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="We got the clothing for every weather and every hike!">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>RainyDays</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+  <!-- header -->
+   <header class="header-top">
+    <div class="search">
+      <input type="text" placeholder="Search products....."><button aria-label="search"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+    <div class="logo">
+      <a href="./index.html">
+      <img src="./img/RainyDays_Logo.png" alt="RainyDays logo">
+    </a></div>
+    <div class="user-actions">
+      <a href="#" class="login">Log in</a>
+    <a href="#" class="login"><i class="fa-solid fa-user"></i></a>
+    <a href="#" class="login"><i class="fa-solid fa-cart-shopping"></i></a>
+    <i class="fa-solid fa-bars hamburger"></i>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-nav" id="main-nav"></nav>
+ 
+
+
+ <main>
+  <!-- hero image -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>We got the clothing for every weather and every hike</h1>
+      <a href="./products/products.html" class="btn big">See all our products</a>
+    </div>
+  </section>
+
+  <!-- products -->
+  <section class="products" id="products"></section>
+  
+
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <img src="img/hike.webp" alt="Hiking">
+    <div class="newsletter-content">
+      <p>
+        Join our hikeclub to get a monthly newsletter with guides and tips for hiking, first hand look at our new collections and more!
+      </p>
+      <form id="newsletter-form">
+        <input type="email" id="newsletter-email" placeholder="Enter email...">
+        <button type="submit">JOIN</button>
+      </form>
+      <p id="newsletter-message"></p>
+    </div>
+  </section>
+</main>
+
+
+  <!-- FOOTER -->
+   <footer>
+    <div class="footer-section">Free shipping over 50€</div>
+    <div class="footer-section"><a href="#">Customer support</a></div>
+    <div class="footer-section"><a href="#">Follow us <i class="fa-solid fa-thumbs-up"></i></a></div> 
+  </footer>
+
+   <script src="./script.js"></script>
+</body>
+</html>

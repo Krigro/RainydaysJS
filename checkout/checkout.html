@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rainydays checkout">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+     <title>RainyDays - Checkout </title>
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+<!-- logo -->
+<div class="logo">
+      <a href="../index.html"><img src="../img/RainyDays_Logo.png" alt="RainyDays logo"></a>
+    </div>
+
+<!-- Order -->
+    <main class="checkout-container">
+      <section class="order-summary">
+     
+    <div id="checkout-items"></div>
+
+    <div class="shipping">
+        <p>Shipping</p>
+        <p>5€</p>
+    </div>
+
+    <div class="discount">
+        <details>
+            <summary>Discount code</summary>
+            <input type="text" placeholder="Enter discount code">
+        </details>
+        <details>
+            <summary>Gift card</summary>
+            <input type="text" placeholder="Enter gift card number">
+        </details>
+    </div> 
+
+    <div class="subtotal">
+        <p>Subtotal:</p>
+        <p id="subtotal-price">0€</p>
+    </div>
+</section>
+
+<!-- Payment -->
+ <section class="payment-form">
+      <form>
+        <div class="name-fields">
+          <input type="text" placeholder="First name">
+          <input type="text" placeholder="Last name">
+        </div>
+
+        <input type="email" placeholder="Email">
+
+        <div class="address-fields">
+          <input type="text" placeholder="Street name">
+          <input type="text" placeholder="Number">
+        </div>
+
+        <div class="address-fields">
+          <input type="text" placeholder="Zip code">
+          <input type="text" placeholder="City">
+        </div>
+
+        <input type="text" placeholder="Phone number">
+
+        <h3 class="payment-title">Payment Method</h3>
+        <div class="payment-methods">
+          <i class="fa-brands fa-cc-paypal"></i>
+          <i class="fa-brands fa-cc-visa"></i>
+          <i class="fa-brands fa-cc-mastercard"></i>
+          <i class="fa-brands fa-apple-pay"></i>
+        </div>
+
+        <input type="text" placeholder="Cardholders name">
+        <div class="card-fields">
+          <input type="text" placeholder="Card number">
+        </div>
+        <div class="card-extra">
+          <input type="text" placeholder="Exp. Date">
+          <input type="text" placeholder="CCV">
+        </div>
+
+        <button type="button" class="pay-btn" id="pay-btn">Pay</button>
+      </form>
+    </section>
+ </main>
+
+  <script src="../script.js"></script>
+  <script src="./checkout.js"></script>
+</body>
+</html>

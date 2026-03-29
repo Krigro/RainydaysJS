@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Scott Shelljacket - RainyDays">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <title>RainyDays - Scott Shelljacket</title>
+  <link rel="stylesheet" href="proddetail.css">
+</head>
+<body>
+
+  <!-- header -->
+  <header class="header-top">
+    <div class="search">
+      <input type="text" placeholder="Search products....."><button aria-label="search"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+    <div class="logo">
+      <a href="../index.html"><img src="../img/RainyDays_Logo.png" alt="RainyDays logo"></a>
+    </div>
+    <div class="user-actions">
+      <a href="#" class="login">Log in</a>
+    <a href="#" class="login"><i class="fa-solid fa-user"></i></a>
+    <label for="cart-toggle" class="login"><i class="fa-solid fa-cart-shopping"></i></label>
+      <i class="fa-solid fa-bars hamburger"></i>
+    
+    </div>
+  </header>
+
+ <!-- Navigation -->
+  <nav class="main-nav" id="main-nav"></nav>
+
+  <main class="product-page">
+
+<a href="../products/products.html" class="back-link">&larr; Back to jackets</a>
+
+<section class="product-detail" id="product-detail"></section>
+
+  <section class="related">
+    <h3>You might also like</h3>
+    <div class="related-products" id="related-products"></div>
+  </section>
+
+</main>
+
+  <!-- FOOTER -->
+   <footer>
+    <div class="footer-section">Free shipping over 50€</div>
+    <div class="footer-section"><a href="#">Customer support</a></div>
+    <div class="footer-section"><a href="#">Follow us <i class="fa-solid fa-thumbs-up"></i></a></div> 
+  </footer>
+
+<!-- CART TOGGLE -->
+<input type="checkbox" id="cart-toggle" class="cart-toggle">
+
+<!-- OVERLAY -->
+<label for="cart-toggle" class="cart-overlay"></label>
+
+<!-- CART PANEL -->
+<aside class="cart-panel">
+  <div class="cart-header">
+    <h2>Your shopping cart</h2>
+
+    <!-- X button -->
+    <label for="cart-toggle" class="close-btn">&times;</label>
+  </div>
+  <div class="cart-content" id="cart-content"></div>
+</aside>
+
+<script src="../script.js"></script>
+<script src="./productdetail.js"></script>
+</body>
+</html>
