@@ -207,13 +207,11 @@ h2 {
   margin-bottom: 10px;
 }
 .product img { 
-  min-height: 350px;
-  width: auto;
+  height: 300px;
+  width: 100%;
   object-fit: contain;
   margin-bottom: 20px; 
   display: block;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 
