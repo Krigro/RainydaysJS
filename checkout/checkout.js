@@ -9,43 +9,47 @@ function getCart () {
 }
 
 function renderCheckout() {
-if (!checkoutItemsContainer) return;
+    if (!checkoutItemsContainer) return;
 
-const cart = getCart();
-if (cart.length === 0) {
-    checkoutItemsContainer.innerHTML = `<p>Your cart is empty.</p>`;
-    subtotalElement.textContent = "0€";
-    payButton.textContent = "Pay 0€";
-    return;
-}
+    const cart = getCart();
 
-let subtotal = 0;
-checkoutItemsContainer.innerHTML = ""; 
+    if (cart.length === 0) {
+        checkoutItemsContainer.innerHTML = `<p>Your cart is empty.</p>`;
+        subtotalElement.textContent = "0€";
+        payButton.textContent = "Pay 0€";
+        return;
+    }
 
-cart.forEach((item) => {
-    subtotal += Number(item.price);
+    let subtotal = 0;
+    checkoutItemsContainer.innerHTML = "";
 
-    const productItem = document.createElement("div");
-    productItem.classList.add("product-item");
+    cart.forEach((item) => {
+        const quantity = item.quantity ?? 1;
+        const itemTotal = Number(item.price) * quantity;
 
-    productItem.innerHTML = `
-    <img src="${item.image}" alt="${item.alt}">
-    <div class="product-info">
-    <h1>${item.title}</h1>
-    <p>Size: ${item.size}</p>
-    <p>Quantity: 1</p>
-    <p>${item.price}€</p>
-    </div>
-    `;
+        subtotal += itemTotal;
 
-    checkoutItemsContainer.appendChild(productItem);
-});
+        const productItem = document.createElement("div");
+        productItem.classList.add("product-item");
 
-const shipping = 5;
-const total = subtotal + shipping;
+        productItem.innerHTML = `
+            <img src="${item.image}" alt="${item.alt}">
+            <div class="product-info">
+                <h1>${item.title}</h1>
+                <p>Size: ${item.size}</p>
+                <p>Quantity: ${quantity}</p>
+                <p>${itemTotal.toFixed(2)}€</p>
+            </div>
+        `;
 
-subtotalElement.textContent = `${total.toFixed(2)}€`;
-payButton.textContent = `Pay ${total.toFixed(2)}€`;
+        checkoutItemsContainer.appendChild(productItem);
+    });
+
+    const shipping = 5;
+    const total = subtotal + shipping;
+
+    subtotalElement.textContent = `${total.toFixed(2)}€`;
+    payButton.textContent = `Pay ${total.toFixed(2)}€`;
 }
 
 function setupCheckoutButton() {

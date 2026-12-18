@@ -399,3 +399,55 @@ footer {
   font-weight: bold;
   color: #003b3b;
 }
+
+/* Quantity controls */
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+}
+
+.quantity-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    background-color: #fff;
+    color: #003d3d;
+    border: 1px solid #003d3d;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.quantity-controls button:hover {
+    background-color: #003d3d;
+    color: #fff;
+}
+
+.quantity-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.quantity-controls span {
+    min-width: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #555;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    color: #000;
+}

@@ -20,14 +20,23 @@ function saveCart(cart) {
 function addToCart(product, size) {
     const cart = getCart();
 
-    cart.push({
-        id: product.id,
-        title: product.title,
-        price: product.onSale ? product.discountedPrice : product.price,
-        image: product.image?.url || "",
-        alt: product.image?.alt || product.title,
-        size: size
-    });
+    const existingItem = cart.find((item) =>
+        item.id === product.id && item.size === size
+    );
+
+    if (existingItem) {
+        existingItem.quantity = (existingItem.quantity ?? 1) + 1;
+    } else {
+        cart.push({
+            id: product.id,
+            title: product.title,
+            price: product.onSale ? product.discountedPrice : product.price,
+            image: product.image?.url || "",
+            alt: product.image?.alt || product.title,
+            size: size,
+            quantity: 1
+        });
+    }
 
     saveCart(cart);
 }
@@ -36,6 +45,37 @@ function removeFromCart(index) {
     const cart = getCart ();
     cart.splice(index, 1);
     saveCart(cart);
+}
+
+function updateQuantity(index, change) {
+    const cart = getCart();
+
+    cart[index].quantity = Math.max(
+        1,
+        (cart[index].quantity ?? 1) + change
+    );
+
+    saveCart(cart);
+    renderCart();
+}
+
+function setupQuantityButtons() {
+    const increaseButtons = document.querySelectorAll(".increase-btn");
+    const decreaseButtons = document.querySelectorAll(".decrease-btn");
+
+    increaseButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const index = Number(button.dataset.index);
+            updateQuantity(index, 1);
+        });
+    });
+
+    decreaseButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const index = Number(button.dataset.index);
+            updateQuantity(index, -1);
+        });
+    });
 }
 
 function renderCart() {
@@ -52,28 +92,49 @@ function renderCart() {
     cartContent.innerHTML = "";
 
     cart.forEach((item, index) => {
-        subtotal += Number(item.price);
+        const quantity = item.quantity ?? 1;
+        const itemTotal = Number(item.price) * quantity;
+
+        subtotal += itemTotal;
 
         const cartItem = document.createElement("div");
         cartItem.classList.add("cart-item");
 
         cartItem.innerHTML = `
-        <img src="${item.image}" alt="${item.alt}">
-        <div>
-        <p>${item.title}</p>
-        <p>Quantity: 1</p>
-        <button class="remove-btn" data-index="${index}">Remove</button>
-        </div>
-        <p class="price">${item.price}€</p>
+            <img src="${item.image}" alt="${item.alt}">
+
+            <div>
+                <p>${item.title}</p>
+                <p>Size: ${item.size}</p>
+
+                <div class="quantity-controls">
+                    <button class="decrease-btn" data-index="${index}"
+                        aria-label="Decrease quantity"
+                        ${quantity === 1 ? "disabled" : ""}>-</button>
+
+                    <span>${quantity}</span>
+
+                    <button class="increase-btn" data-index="${index}"
+                        aria-label="Increase quantity">+</button>
+                </div>
+
+                <button class="remove-btn" data-index="${index}">
+                    Remove
+                </button>
+            </div>
+
+            <p class="price">${itemTotal.toFixed(2)}€</p>
         `;
+
         cartContent.appendChild(cartItem);
     });
 
     const subtotalElement = document.createElement("div");
-    subtotalElement.classList.add("subtotal")
+    subtotalElement.classList.add("subtotal");
+
     subtotalElement.innerHTML = `
-    <span>Subtotal:</span>
-    <span>${subtotal.toFixed(2)}€</span>
+        <span>Subtotal:</span>
+        <span>${subtotal.toFixed(2)}€</span>
     `;
 
     const checkoutLink = document.createElement("a");
@@ -85,6 +146,7 @@ function renderCart() {
     cartContent.appendChild(checkoutLink);
 
     setupRemoveButtons();
+    setupQuantityButtons();
 }
 
 function setupRemoveButtons() {
